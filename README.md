@@ -90,3 +90,12 @@ data-pilot/
 ├── .env.example
 ├── .gitignore
 └── README.md
+```
+
+## 📸 Demonstração
+
+### Dashboard de vendas
+
+![Dashboard do Data Pilot](imagens/dashboard.webp)
+
+A imagem apresenta os indicadores gerais de vendas, considerando todas as categorias.
