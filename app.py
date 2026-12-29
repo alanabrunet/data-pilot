@@ -508,5 +508,3 @@ if pergunta:
                     "Ocorreu um erro inesperado ao consultar a IA. "
                     "Os detalhes foram registrados no log do servidor."
                 )
-
-        st.rerun()
