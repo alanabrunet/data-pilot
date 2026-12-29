@@ -33,11 +33,36 @@ api_key = os.getenv("OPENROUTER_API_KEY")
 # Carregar dados
 @st.cache_data
 def carregar_dados():
+    # Leitura da base original
     df = pd.read_csv("sales.csv")
+
+    # Tratamento dos dados
     df["data"] = pd.to_datetime(df["data"])
     df["status"] = df["status"].str.strip().str.lower()
     df["categoria"] = df["categoria"].str.strip().str.lower()
+
+    # Remoção de registros duplicados
+    df = df.drop_duplicates()
+
+    # Cálculo da receita
     df["receita"] = df["quantidade"] * df["preco_unitario"]
+
+    # Salvamento da base tratada
+    df.to_csv(
+        "sales_tratado.csv",
+        sep=";",
+        decimal=",",
+        index=False
+    )
+
+    # Leitura da base tratada
+    df = pd.read_csv(
+        "sales_tratado.csv",
+        sep=";",
+        decimal=","
+    )
+    df["data"] = pd.to_datetime(df["data"])
+
     return df
 
 df = carregar_dados()
