@@ -2,7 +2,7 @@
 
 O **Data Pilot** é uma aplicação desenvolvida em Python que combina um painel interativo de vendas com um assistente de Inteligência Artificial. O projeto permite acompanhar indicadores comerciais e consultar os dados por meio de perguntas em português.
 
-A aplicação foi desenvolvida como parte do desafio prático da **DIO**, envolvendo análise de dados, visualização e integração com modelos de linguagem por meio do OpenRouter.
+Desenvolvido como parte do desafio prático da **DIO**, envolvendo análise de dados, visualização e integração com modelos de linguagem por meio do OpenRouter.
 
 ## 🎯 Objetivo
 
@@ -13,6 +13,7 @@ Transformar dados de vendas em informações úteis para análise e tomada de de
 ## 🚀 Funcionalidades
 
 ### Painel de vendas
+
 - Receita total de pedidos concluídos.
 - Quantidade de pedidos concluídos.
 - Ticket médio.
@@ -21,6 +22,7 @@ Transformar dados de vendas em informações úteis para análise e tomada de de
 - Gráficos de faturamento por categoria e evolução mensal.
 
 ### Assistente de IA
+
 - Perguntas em linguagem natural, em português.
 - Consulta de indicadores de vendas.
 - Seleção de ferramentas (*Function Calling*) pelo modelo.
@@ -28,13 +30,11 @@ Transformar dados de vendas em informações úteis para análise e tomada de de
 
 ### Ferramentas disponíveis
 
-O assistente utiliza funções Python para consultar os dados:
-
 - `obter_metricas`: consulta receita, pedidos concluídos, ticket médio e clientes únicos.
 - `receita_por_categoria`: consulta o faturamento por categoria.
 - `receita_por_mes`: consulta a evolução mensal da receita.
-- `faturamento_total`: consulta o faturamento total.
-- `pedidos_cancelados`: consulta informações sobre pedidos cancelados.
+- `faturamento_total`: consulta o faturamento dos pedidos concluídos.
+- `pedidos_cancelados`: consulta a quantidade de pedidos cancelados.
 - `receita_por_status`: consulta a receita conforme o status dos pedidos.
 - `resumo_pedidos_categoria`: retorna pedidos concluídos, cancelados, faturamento por status e taxa de cancelamento da categoria selecionada.
 
@@ -44,7 +44,7 @@ Foi adicionada a ferramenta `resumo_pedidos_categoria`, permitindo analisar sepa
 
 Essa melhoria amplia as possibilidades de consulta do assistente e permite investigar o desempenho das categorias além da receita de vendas concluídas.
 
-## 📈 Base de dados
+## 📈 Base de dados e tratamento
 
 O projeto utiliza o arquivo `sales.csv`, uma base de dados de vendas utilizada no desafio da DIO, contendo 500 registros e informações como:
 
@@ -59,7 +59,16 @@ O projeto utiliza o arquivo `sales.csv`, uma base de dados de vendas utilizada n
 - Preço unitário;
 - Status do pedido.
 
-Os dados são tratados com Pandas, incluindo padronização de informações, tratamento de datas, cálculo da receita e análise dos status dos pedidos.
+O tratamento é realizado com Pandas e inclui:
+
+- Conversão das datas;
+- Padronização dos campos de status e categoria;
+- Remoção de registros duplicados;
+- Cálculo da receita de cada registro;
+- Exportação da base tratada em CSV, com separador `;` e vírgula como separador decimal;
+- Leitura da base tratada para utilização na aplicação.
+
+O arquivo `sales_tratado.csv` é gerado pelo aplicativo a partir da base original.
 
 ## 🛠️ Tecnologias utilizadas
 
@@ -76,94 +85,8 @@ Os dados são tratados com Pandas, incluindo padronização de informações, tr
 data-pilot/
 ├── app.py
 ├── sales.csv
+├── sales_tratado.csv
 ├── requirements.txt
 ├── .env.example
 ├── .gitignore
 └── README.md
-```
-
-## ⚙️ Instalação e execução
-
-### 1. Clone o repositório
-
-```bash
-git clone https://github.com/alanabrunet/data-pilot.git
-```
-
-### 2. Entre na pasta do projeto
-
-```bash
-cd data-pilot
-```
-
-### 3. Instale as dependências
-
-```bash
-pip install -r requirements.txt
-```
-
-### 4. Configure a chave da API
-
-Crie uma conta no [OpenRouter](https://openrouter.ai/) e obtenha uma chave de API.
-
-Copie o arquivo `.env.example` para `.env`:
-
-```bash
-cp .env.example .env
-```
-
-No Windows, também é possível copiar o arquivo manualmente.
-
-Edite o `.env` e informe sua chave:
-
-```env
-OPENROUTER_API_KEY=sua_chave_aqui
-```
-
-O projeto utiliza o modelo `openrouter/free`.
-
-**Importante:** nunca publique sua chave de API. O arquivo `.env` está incluído no `.gitignore`; somente o `.env.example` deve ser enviado ao GitHub.
-
-### 5. Execute a aplicação
-
-```bash
-streamlit run app.py
-```
-
-A aplicação será disponibilizada no endereço local informado pelo Streamlit.
-
-## 🤖 Integração com Inteligência Artificial
-
-A integração com o OpenRouter permite que o modelo selecione ferramentas conforme a pergunta do usuário.
-
-As funções são descritas com nome, descrição e parâmetros. Quando o modelo solicita uma ferramenta, o Python executa o cálculo correspondente e devolve o resultado para a geração da resposta.
-
-O modelo não deve inventar indicadores: os valores são obtidos por meio das funções de análise implementadas no projeto.
-
-**Observação:** modelos gratuitos podem apresentar limites diários de utilização e variações de disponibilidade.
-
-## 📚 Aprendizados
-
-Durante o desenvolvimento foram praticados conceitos de:
-
-- Manipulação e tratamento de dados com Pandas;
-- Cálculo de indicadores de negócio;
-- Construção de dashboards com Streamlit;
-- Visualização de dados com Plotly;
-- Integração com APIs de Inteligência Artificial;
-- Function Calling;
-- Organização e documentação de projetos Python.
-
-## 📸 Demonstração
-
-As capturas de tela do dashboard e das conversas com o assistente serão adicionadas nesta seção após a validação final da aplicação.
-
-## 👩‍💻 Autora
-
-**Alana Brunet**
-
-GitHub: [@alanabrunet](https://github.com/alanabrunet)
-
----
-
-Projeto desenvolvido como parte dos estudos em Python, Análise de Dados e Inteligência Artificial.
