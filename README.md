@@ -89,6 +89,8 @@ data-pilot/
 ├── requirements.txt
 ├── .env.example
 ├── .gitignore
+├── imagens/
+│   └── dashboard.webp
 └── README.md
 ```
 
@@ -99,3 +101,58 @@ data-pilot/
 ![Dashboard do Data Pilot](imagens/dashboard.webp)
 
 A imagem apresenta os indicadores gerais de vendas, considerando todas as categorias.
+
+
+## ⚙️ Como executar o projeto
+
+### 1. Clonar o repositório
+
+```bash
+git clone https://github.com/alanabrunet/data-pilot.git
+cd data-pilot
+```
+
+### 2. Instalar as dependências
+
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Configurar a chave da API
+
+Crie um arquivo `.env` na raiz do projeto, utilizando o `.env.example` como referência:
+
+```env
+OPENROUTER_API_KEY=sua_chave_aqui
+```
+
+Não compartilhe nem publique o arquivo `.env`.
+
+### 4. Executar a aplicação
+
+```bash
+streamlit run app.py
+```
+
+## 🧪 Testes realizados
+
+| Teste | Resultado |
+|---|---|
+| Faturamento total | R$ 653.416,96 |
+| Maior faturamento | Acessórios — R$ 149.505,11 |
+| Pedidos cancelados | 205 |
+| Taxa de cancelamento | 41,00% |
+| Pedidos concluídos em Móveis | 48 |
+| Pedidos cancelados em Móveis | 32 |
+| Faturamento concluído em Móveis | R$ 114.132,10 |
+| Faturamento cancelado em Móveis | R$ 82.043,16 |
+
+Os testes confirmaram as consultas aos dados reais e o funcionamento das ferramentas de análise com o filtro de categoria selecionado.
+
+## 👩‍💻 Autora
+
+**Alana Brunet**
+
+GitHub: https://github.com/alanabrunet
+
+Repositório: https://github.com/alanabrunet/data-pilot
